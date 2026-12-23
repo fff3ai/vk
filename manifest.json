@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ochkoderv7",
+  "version": "6.0",
+  "description": "Floating mini player for VK Music",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://vk.com/*", "https://vk.ru/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

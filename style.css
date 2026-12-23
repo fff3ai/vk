@@ -1,0 +1,256 @@
+#vk-mini-player {
+  --vmp-scale: 1;
+  position: fixed;
+  right: 16px;
+  bottom: 90px;
+  z-index: 999999;
+  width: calc(340px * var(--vmp-scale));
+  background: rgba(18, 18, 24, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: calc(16px * var(--vmp-scale));
+  padding: calc(12px * var(--vmp-scale));
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+#vk-mini-player.dragging {
+  opacity: 0.85;
+  cursor: grabbing;
+}
+
+#vk-mini-player.resizing {
+  opacity: 0.85;
+}
+
+#vk-mini-player .vmp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(10px * var(--vmp-scale));
+  cursor: grab;
+}
+
+#vk-mini-player .vmp-header:active {
+  cursor: grabbing;
+}
+
+#vk-mini-player .vmp-header-btns {
+  display: flex;
+  gap: calc(6px * var(--vmp-scale));
+}
+
+#vk-mini-player .vmp-header-btns span {
+  font-size: calc(11px * var(--vmp-scale));
+  opacity: 0.55;
+  cursor: pointer;
+  padding: calc(3px * var(--vmp-scale)) calc(7px * var(--vmp-scale));
+  border-radius: calc(6px * var(--vmp-scale));
+  transition: background 0.15s, opacity 0.15s;
+}
+
+#vk-mini-player .vmp-header-btns span:hover {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+
+#vk-mini-player .vmp-top {
+  display: flex;
+  gap: calc(12px * var(--vmp-scale));
+  align-items: center;
+}
+
+#vk-mini-player .vmp-cover {
+  width: calc(56px * var(--vmp-scale));
+  height: calc(56px * var(--vmp-scale));
+  border-radius: calc(10px * var(--vmp-scale));
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+#vk-mini-player .vmp-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+#vk-mini-player .vmp-title {
+  font-size: calc(14px * var(--vmp-scale));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#vk-mini-player .vmp-artist {
+  font-size: calc(12px * var(--vmp-scale));
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: calc(2px * var(--vmp-scale));
+}
+
+#vk-mini-player .vmp-next {
+  font-size: calc(11px * var(--vmp-scale));
+  opacity: 0.55;
+  margin-top: calc(8px * var(--vmp-scale));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Progress bar with visible thumb */
+#vk-mini-player .vmp-progress-wrap {
+  margin-top: calc(10px * var(--vmp-scale));
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--vmp-scale));
+  font-size: calc(10px * var(--vmp-scale));
+  opacity: 0.85;
+}
+
+#vk-mini-player .vmp-progress {
+  flex: 1;
+  height: calc(16px * var(--vmp-scale)); /* hit area */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+#vk-mini-player .vmp-progress-track {
+  width: 100%;
+  height: calc(4px * var(--vmp-scale));
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: calc(2px * var(--vmp-scale));
+  position: relative;
+}
+
+#vk-mini-player .vmp-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: calc(2px * var(--vmp-scale));
+  width: 0%;
+}
+
+#vk-mini-player .vmp-progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: calc(10px * var(--vmp-scale));
+  height: calc(10px * var(--vmp-scale));
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  cursor: grab;
+  transition: transform 0.1s;
+}
+
+#vk-mini-player .vmp-progress-thumb:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+#vk-mini-player .vmp-progress-thumb:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+#vk-mini-player .vmp-controls {
+  display: flex;
+  justify-content: center;
+  gap: calc(18px * var(--vmp-scale));
+  margin-top: calc(8px * var(--vmp-scale));
+}
+
+#vk-mini-player button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: calc(18px * var(--vmp-scale));
+  cursor: pointer;
+  padding: calc(4px * var(--vmp-scale)) calc(10px * var(--vmp-scale));
+  border-radius: calc(8px * var(--vmp-scale));
+  transition: background 0.15s;
+}
+
+#vk-mini-player button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#vk-mini-player .vmp-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--vmp-scale));
+  margin-top: calc(8px * var(--vmp-scale));
+}
+
+#vk-mini-player .vmp-volume {
+  flex: 1;
+  accent-color: #fff;
+  height: calc(3px * var(--vmp-scale));
+}
+
+#vk-mini-player.minimized {
+  width: auto;
+  padding: calc(8px * var(--vmp-scale)) calc(12px * var(--vmp-scale));
+}
+
+#vk-mini-player.minimized .vmp-body {
+  display: none;
+}
+
+#vk-mini-player.minimized .vmp-mini {
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--vmp-scale));
+}
+
+#vk-mini-player .vmp-mini {
+  display: none;
+  font-size: calc(12px * var(--vmp-scale));
+}
+
+/* Resize handle in the bottom-right corner */
+#vk-mini-player .vmp-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(22px * var(--vmp-scale));
+  height: calc(22px * var(--vmp-scale));
+  cursor: nwse-resize;
+  z-index: 3;
+}
+
+#vk-mini-player .vmp-resize-handle::after {
+  content: '';
+  position: absolute;
+  right: calc(5px * var(--vmp-scale));
+  bottom: calc(5px * var(--vmp-scale));
+  width: calc(8px * var(--vmp-scale));
+  height: calc(8px * var(--vmp-scale));
+  border-right: 2px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+#vk-mini-player .vmp-resize-handle:hover::after {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+#vk-mini-player.minimized .vmp-resize-handle {
+  display: none;
+}
+
+body.vmp-site-collapsed > *:not(#vk-mini-player) {
+  display: none !important;
+}
+
+body.vmp-site-collapsed {
+  background: #0a0a0f !important;
+  overflow: hidden !important;
+}
